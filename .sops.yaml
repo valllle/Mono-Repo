@@ -1,0 +1,11 @@
+keys:
+  - &age-local age1a73j4k7uumhk3752nvvwfyr6u64j6k0xkl5fame6x8ju3rhctfyqp47clz
+  - &yubikey age1yubikey1qg7lnguakwla0vjqz298ut4lywxp6k3lwj5mttaegk6qj5ta4pkdu8tppkh
+  - &yubikey-main age1yubikey1qvnpkfthdy059qmkcx78szs400uq94vx8w9alhxxfrzj4yhhwwlsxsns7zz
+creation_rules:
+- path_regex: '(^|/)unsealed-.*$'
+  key_groups:
+    - age:
+        - *age-local
+        - *yubikey
+        - *yubikey-main

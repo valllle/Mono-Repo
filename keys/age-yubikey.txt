@@ -1,0 +1,16 @@
+#       Serial: 15596724, Slot: 1
+#         Name: age identity 174d7aff
+#      Created: Fri, 19 Dec 2025 12:50:44 +0000
+#   PIN policy: Once   (A PIN is required once per session, if set)
+# Touch policy: Always (A physical touch is required for every decryption)
+#    Recipient: age1yubikey1qg7lnguakwla0vjqz298ut4lywxp6k3lwj5mttaegk6qj5ta4pkdu8tppkh
+AGE-PLUGIN-YUBIKEY-1KN7W6QYZZAXH4LCUX6SSG
+
+#       Serial: 35787466, Slot: 1
+#         Name: age identity bd1f203e
+#      Created: Thu, 22 Jan 2026 11:42:00 +0000
+#   PIN policy: Once   (A PIN is required once per session, if set)
+# Touch policy: Always (A physical touch is required for every decryption)
+#    Recipient: age1yubikey1qvnpkfthdy059qmkcx78szs400uq94vx8w9alhxxfrzj4yhhwwlsxsns7zz
+AGE-PLUGIN-YUBIKEY-1EGFZYQ5ZH50JQ0SRFCUXA
+

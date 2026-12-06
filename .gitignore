@@ -1,0 +1,41 @@
+### SOPS
+
+**/unsealed-*
+
+# Allow sealed Terraform state and variable files
+!**/sealed-*.tfstate
+!**/sealed-*.tfstate.*
+!**/sealed-*.tfvars
+!**/sealed-*.tfvars.json
+### General
+
+.DS_Store
+.idea
+**/*.log
+**/tmp/
+### OpenTofu/Terraform
+
+# Ignore all Terraform state files
+**/*.tfstate
+**/*.tfstate.*
+
+# Exclude all unsealed .tfvars files, which are likely to contain sensitive data, such as
+# password, private keys, and other secrets. These should not be part of version
+# control as they are data points which are potentially sensitive and subject
+# to change depending on the environment.
+**/*.tfvars
+**/*.tfvars.json
+
+# Local .terraform directories, which gets reproduced by .terraform.lock.hcl
+**/.terraform/
+### Nix
+
+# Ignore build outputs from performing a nix-build or `nix build` command
+**/result
+**/result-*
+
+# Ignore automatically generated direnv output
+**/.direnv
+
+# Ignore NixOS interactive test driver history
+**/.nixos-test-history

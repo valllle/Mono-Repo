@@ -1,0 +1,19 @@
+#+title: Age-Keys
+
+The age-yubikey.txt may be commited, since the security comes from an external device. This can be used to bootstrap secret management on new devices.
+
+All other keys are encrypted via SOPS.
+
+* Creating new keys
+
+** Age
+
+Run ~age-keygen | wl-copy~ to prevent the private-key being saved in logs. The Public key gets printed and may be shared/added to ~.sops.yaml~. Add the private key to your keys.txt file (in this case ~unsealed-keys.txt~) and re-encrypt each file with sops.
+
+** With YubiKey-plugin
+
+Ensure ~age-plugin-yubikey~ is installed and the YubiKey uses TDES as a management key. Run ~age-plugin-yubikey --generate~ (if multiple are plugged in you may need to use the serial flag) and follow the instructions, tap the YubiKey when it blinks.
+
+* Distributing keys
+
+The ~unsealed-keys.txt~ may either be copied manually or with homemanagers Sops-module to ~~/.config/sops/age/keys.txt~
