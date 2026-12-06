@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   dockerUsage,
   ...
@@ -7,7 +6,7 @@
 
 {
   imports = [
-    #./comin
+    ./comin
     ./netbird
   ]
   ++ lib.optionals dockerUsage [

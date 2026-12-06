@@ -1,21 +1,18 @@
 {
-  config,
-  lib,
-  pkgs,
   inputs,
   ...
 }:
 {
-
   imports = [
-    inputs.nixosModules.comin
+    inputs.comin.nixosModules.default
   ];
+
   services.comin = {
     enable = true;
     remotes = [
       {
         name = "origin";
-        url = "https://github.com/valllle/nixosdotfiles.git";
+        url = "https://github.com/valllle/Mono-Repo.git";
         branches.main.name = "main";
       }
     ];
