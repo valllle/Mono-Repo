@@ -17,3 +17,29 @@ Ensure ~age-plugin-yubikey~ is installed and the YubiKey uses TDES as a manageme
 * Distributing keys
 
 The ~unsealed-keys.txt~ may either be copied manually or with homemanagers Sops-module to ~~/.config/sops/age/keys.txt~
+
+* Bootstrap new device
+
+The ~sealed-age-keys.txt~ includes a traditional age-key that is not reliant on the YubiKey integration.
+It is highly reccomended to place the unencrypted version in the expected SOPS path. This will enable Nix-Sops and other automation to work smoothly.
+
+#+begin_src bash
+# Make sure the paths exist
+mkdir -p ~/.config/sops/age
+
+if [ -f ~/.config/sops/age/keys.txt ]; then
+  echo "Exiting, as there already is an identity. Please create a backup and check for compatability between identities"
+  exit
+fi
+
+if [ -f ./sealed-age-keys.txt || age-yubikey.txt ]; then
+  echo "Keys are not found. Are you in the keys/ dir?"
+  exit
+fi
+
+# Reference yubikey file
+SOPS_AGE_KEY_FILE="age-yubikey.txt"
+
+# Decrypt and save the identities 
+sops decrypt sealed-age-keys.txt > ~/.config/sops/age/keys.txt
+#+end_src
