@@ -6,7 +6,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  programs.regreet.enable = true;
+  services.displayManager.regreet.enable = true;
   services.greetd = {
     enable = true;
     settings = {

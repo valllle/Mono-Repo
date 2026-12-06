@@ -3,6 +3,7 @@
 {
   programs = {
     nushell = {
+      loadSessionVariables = true;
       enable = true;
       configFile.text = ''
         alias k = kubectl
