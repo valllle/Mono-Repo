@@ -16,7 +16,7 @@
       talosctl
       k9s
       # temporarily removed due to conflict with minikube
-      #kubectl
+      kubectl
       (wrapHelm kubernetes-helm {
         plugins = with pkgs.kubernetes-helmPlugins; [
           helm-secrets
