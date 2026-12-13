@@ -15,7 +15,6 @@
     [
       talosctl
       k9s
-      # temporarily removed due to conflict with minikube
       kubectl
       (wrapHelm kubernetes-helm {
         plugins = with pkgs.kubernetes-helmPlugins; [
@@ -23,7 +22,8 @@
           helm-diff
         ];
       })
-      minikube
+      # temporarily removed due to conflict with kubectl package
+      #minikube
       kind
       cloud-provider-kind
       kube-linter
