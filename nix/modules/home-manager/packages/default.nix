@@ -17,5 +17,6 @@
     caligula
     tree
     bottom
+    openssl
   ];
 }
