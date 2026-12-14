@@ -1,0 +1,62 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: cilium-repo
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  url: oci://quay.io/cilium/charts/cilium
+  ref:
+    tag: 1.20.5
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cilium-release
+  namespace: flux-system
+spec:
+  targetNamespace: kube-system
+  chartRef:
+    kind: OCIRepository
+    name: cilium-repo
+    namespace: flux-system
+  interval: 1m0s
+  values:
+    ipam:
+      mode: kubernetes
+    kubeProxyReplacement: true
+    l2announcements:
+      enabled: true
+    externalIPs:
+      enabled: true
+    securityContext:
+      capabilities:
+        ciliumAgent:
+          - CHOWN
+          - KILL
+          - NET_ADMIN
+          - NET_RAW
+          - IPC_LOCK
+          - SYS_ADMIN
+          - SYS_RESOURCE
+          - DAC_OVERRIDE
+          - FOWNER
+          - SETGID
+          - SETUID
+        cleanCiliumState:
+          - NET_ADMIN
+          - SYS_ADMIN
+          - SYS_RESOURCE
+    cgroup:
+      autoMount:
+        enabled: false
+      hostRoot: /sys/fs/cgroup
+    gatewayAPI:
+      enabled: true
+      gatewayClass:
+        create: "true"
+    k8sServiceHost: localhost
+    k8sServicePort: 7445
+    encryption:
+      enabled: true
+      type: ztunnel
