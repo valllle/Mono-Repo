@@ -21,7 +21,7 @@ spec:
   path: ./kubernetes/infrastructure/ci-cd/fluxcd/instance/overlays/prod
   prune: true
   dependsOn:
-    - fluxcd-operator
+    - name: fluxcd-operator
   sourceRef:
     kind: GitRepository
     name: mono-repo
