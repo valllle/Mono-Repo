@@ -1,0 +1,28 @@
+---
+apiVersion: identity.vault.m.upbound.io/v1alpha1
+kind: Group
+metadata:
+  name: observability
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    name: observability
+    type: internal
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config
+---
+apiVersion: identity.vault.m.upbound.io/v1alpha1
+kind: OidcAssignment
+metadata:
+  name: observability
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    name: observability
+    groupIdsRefs:
+      - name: observability
+        namespace: crossplane-vault
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config

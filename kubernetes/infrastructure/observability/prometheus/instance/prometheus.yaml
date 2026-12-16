@@ -1,0 +1,40 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: prometheus
+  namespace: observability
+spec:
+  serviceAccountName: prometheus
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    runAsGroup: 65534
+    fsGroup: 65534
+    fsGroupChangePolicy: OnRootMismatch
+  replicas: 1
+  retention: 24h
+  storage:
+    volumeClaimTemplate:
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+  serviceMonitorSelector: {}
+    #matchLabels:
+    #  observability: prometheus
+  podMonitorSelector: {}
+    #matchLabels:
+    #  observability: prometheus
+  ruleSelector: {}
+    #matchLabels:
+    #  observability: prometheus
+  serviceMonitorNamespaceSelector: {}
+  podMonitorNamespaceSelector: {}
+  ruleNamespaceSelector: {}
+#  remoteWrite:
+#    - name: mimir
+#      url: https://mimir.observability.svc.cluster.local/api/v1/push
+

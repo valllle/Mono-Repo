@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: tektoncd-operator
+spec:
+  namespace: tektoncd-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: tektoncd-operator
+      channels: ["alpha"]
+      version: "0.79.x"

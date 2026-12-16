@@ -83,7 +83,7 @@ setupCNI() {
 		cilium \
 		cilium/cilium \
 		--namespace kube-system \
-		--values apps/base/infrastructure/networking/cilium/values.yaml \
+		--values infrastructure/networking/cilium/base/values.yaml \
 		--wait
 }
 
@@ -93,24 +93,23 @@ setupOLMv1() {
 	kubectl -n cert-manager rollout status deployment/cert-manager-webhook --timeout=120s
 	kubectl -n cert-manager rollout status deployment/cert-manager-cainjector --timeout=120s
 
-	kubectl apply -k infrastructure/operators/olmv1/base
+	kubectl apply -k infrastructure/ci-cd/olmv1
 	kubectl -n olmv1-system rollout status deployment/operator-controller-controller-manager --timeout=120s
-	kubectl apply -k infrastructure/operators/olmv1/environment/prod
 	kubectl -n olmv1-system rollout status deployment/catalogd-controller-manager --timeout=120s
 }
 
 setupFluxcd() {
-	kubectl apply -k infrastructure/operators/fluxcd
+	kubectl apply -k infrastructure/ci-cd/fluxcd/operator/overlays/prod/
 	kubectl -n flux-system rollout status deployment/flux-operator --timeout=120s
 
-	kubectl apply -k infrastructure/ci-cd/flux/environments/prod/
+	kubectl apply -k infrastructure/ci-cd/fluxcd/instance/overlays/prod/
 	kubectl wait --for=condition=Ready -n flux-system fluxinstance/flux --timeout=120s
 }
 
 setupCSI() {
-	kubectl apply -k apps/base/infrastructure/storage/longhorn
+	kubectl apply -k infrastructure/storage/longhorn/
 	sleep 30s
-	kubectl -n longhorn-system rollout status deployment/longhorn-manager --timeout=120s
+	kubectl -n longhorn-system rollout status deployment/longhorn-global-manager --timeout=120s
 
 }
 

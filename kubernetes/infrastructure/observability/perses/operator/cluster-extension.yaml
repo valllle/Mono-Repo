@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: perses-operator
+spec:
+  namespace: perses-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: perses-operator
+      channels: ["alpha"]
+      version: "0.5.0"

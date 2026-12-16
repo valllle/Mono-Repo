@@ -4,4 +4,4 @@ kind: Kustomization
 
 resources:
   - ns.yaml
-  - clusterExtension.yaml
+  - cluster-extension.yaml

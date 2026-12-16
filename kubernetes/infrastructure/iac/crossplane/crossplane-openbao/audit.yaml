@@ -1,0 +1,13 @@
+apiVersion: vault.vault.m.upbound.io/v1alpha1
+kind: Audit
+metadata:
+  name: vault-audit
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    description: "Stdout for logging"
+    type: "stdout"
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config
+    

@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: otel-operator
+spec:
+  namespace: otel-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: opentelemetry-operator
+      channels: ["alpha"]
+      version: "0.152.x"

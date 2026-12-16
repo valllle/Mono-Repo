@@ -1,0 +1,153 @@
+---
+global:
+  extraEnvFrom:
+    - secretRef:
+        name: mimir-minio
+  podAnnotations:
+    configAnnotation: "0"
+alertmanager:
+  persistentVolume:
+    enabled: true
+  replicas: 2
+  statefulSet:
+    enabled: true
+
+compactor:
+  persistentVolume:
+    size: 20Gi
+
+distributor:
+  replicas: 1
+
+ingester:
+  persistentVolume:
+    size: 50Gi
+  replicas: 1
+#          topologySpreadConstraints: {}
+  affinity:
+#            podAntiAffinity:
+#              requiredDuringSchedulingIgnoredDuringExecution:
+#                - labelSelector:
+#                    matchExpressions:
+#                      - key: target # support for enterprise.legacyLabels
+#                        operator: In
+#                        values:
+#                          - ingester
+#                  topologyKey: 'kubernetes.io/hostname'
+#
+#                - labelSelector:
+#                    matchExpressions:
+#                      - key: app.kubernetes.io/component
+#                        operator: In
+#                        values:
+#                          - ingester
+#                  topologyKey: 'kubernetes.io/hostname'
+
+#          zoneAwareReplication:
+#            topologyKey: 'kubernetes.io/hostname'
+
+admin-cache:
+  enabled: true
+  replicas: 1
+
+chunks-cache:
+  enabled: true
+  replicas: 1
+  allocatedMemory: 1024
+
+index-cache:
+  enabled: true
+  replicas: 1
+
+metadata-cache:
+  enabled: true
+
+results-cache:
+  enabled: true
+  replicas: 1
+
+minio:
+  enabled: false
+
+overrides_exporter:
+  replicas: 1
+
+querier:
+  replicas: 1
+
+query_frontend:
+  replicas: 1
+
+ruler:
+  replicas: 1
+
+store_gateway:
+  replicas: 1
+#          topologySpreadConstraints: {}
+#          affinity:
+#            podAntiAffinity:
+#              requiredDuringSchedulingIgnoredDuringExecution:
+#                - labelSelector:
+#                    matchExpressions:
+#                      - key: target # support for enterprise.legacyLabels
+#                        operator: In
+#                        values:
+#                          - store-gateway
+#                  topologyKey: 'kubernetes.io/hostname'
+#
+#                - labelSelector:
+#                    matchExpressions:
+#                      - key: app.kubernetes.io/component
+#                        operator: In
+#                        values:
+#                          - store-gateway
+#                  topologyKey: 'kubernetes.io/hostname'
+#          zoneAwareReplication:
+#            topologyKey: 'kubernetes.io/hostname'
+
+# Grafana Enterprise Metrics feature related
+admin_api:
+  replicas: 1
+
+gateway:
+  replicas: 1
+  service:
+    nameOverride: mimir-nginx
+
+kafka:
+  enabled: false
+
+mimir:
+  structuredConfig:
+    ingest_storage:
+      enabled: true
+      kafka:
+        address: mimir-ingest-kafka-bootstrap.monitoring.svc.cluster.local:9092
+        topic: "mimir-ingest"
+    
+    common:
+      storage:
+        backend: s3
+        s3:
+          endpoint: minio.minio-ops.svc.cluster.local
+          secret_access_key: "${secret_key}"
+          access_key_id: "${access_key}"
+          http:
+            insecure_skip_verify: true
+    blocks_storage:
+      s3:
+        bucket_name: mimir-blocks
+    alertmanager_storage:
+      s3:
+        bucket_name: mimir-alertmanager
+    ruler_storage:
+      s3:
+        bucket_name: mimir-ruler
+    limits:
+          max_global_series_per_user: 2000000
+          compactor_blocks_retention_period: 2w
+          ingestion_rate: 100000
+
+metaMonitoring:
+  serviceMonitor:
+    enabled: true

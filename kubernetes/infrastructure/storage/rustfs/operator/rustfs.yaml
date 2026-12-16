@@ -1,0 +1,71 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: rustfs-repo
+  namespace: rustfs-operator
+spec:
+  interval: 1m0s
+  url: https://github.com/rustfs/operator.git
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: rustfs-release
+  namespace: rustfs-operator
+spec:
+  chart:
+    spec:
+      chart: rustfs-operator
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        name: rustfs-repo
+      version: v1.0.4
+  interval: 1m0s
+  values:
+    dashboard:
+      enabled: true
+      namespace: "observability"
+    operator:
+      replicas: 1
+      metrics:
+        enabled: true
+      serviceMonitor:
+        enabled: false
+        interval: 30s
+        scrapeTimeout: 10s
+        labels: {}
+        annotations: {}
+      prometheusRule:
+        enabled: false
+        labels: {}
+        annotations: {}
+      tenantMonitor:
+        enabled: true
+        intervalSeconds: 300
+    sts:
+      enabled: true
+      admission:
+        requestsPerSecond: 5
+        burst: 10
+        maxInFlight: 16
+        bodyLimitBytes: 65536
+        timeoutSeconds: 30
+      tls:
+        enabled: true
+        auto: true
+      service:
+        type: ClusterIP
+        port: 4223
+        clusterIP: ""
+        annotations: {}
+      rbac:
+        create: true
+    namespace: "rustfs-operator"
+    console:
+      enabled: true
+      ingress:
+        enabled: false
+    cosiDriver:
+      enabled: false
+    

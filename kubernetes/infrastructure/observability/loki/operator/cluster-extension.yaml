@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: loki-operator
+spec:
+  namespace: loki-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: loki-operator
+      channels: ["alpha"]
+      version: "0.11.x"

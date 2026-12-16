@@ -1,0 +1,32 @@
+---
+apiVersion: repo.github.m.upbound.io/v1alpha1
+kind: Repository
+metadata:
+  name: mono-repo
+  namespace: crossplane-git
+  annotations:
+    crossplane.io/external-name: "Mono-Repo"
+spec:
+  forProvider:
+    allowMergeCommit: false
+    allowRebaseMerge: true
+    allowSquashMerge: true
+    allowUpdateBranch: true
+    description: "Collection of all my infrastructure manifests"
+    hasWiki: false
+    licenseTemplate: "gpl-3.0"
+    name: "Mono-Repo"
+    private: false
+    securityAndAnalysis:
+      - secretScanning:
+          - status: "enabled"
+      - secretScanningPushProtection:
+          - status: "enabled"
+    visibility: "public"
+  managementPolicies:
+    - Create
+    - Observe
+    - Update
+  providerConfigRef:
+    kind: ProviderConfig
+    name: github-provider-config

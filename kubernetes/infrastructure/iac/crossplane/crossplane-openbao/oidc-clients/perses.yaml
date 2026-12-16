@@ -1,0 +1,39 @@
+---
+apiVersion: identity.vault.m.upbound.io/v1alpha1
+kind: OidcClient
+metadata:
+  name: perses
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    accessTokenTtl: 3600
+    idTokenTtl: 3600
+    assignementsRefs:
+      - name: observability
+        namespace: crossplane-vault
+    clientType: confidential
+    redirectUris:
+      - https://perses.kallisti.love/api/auth/providers/oidc/openbao/callback
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config
+---
+apiVersion: identity.vault.m.upbound.io/v1alpha1
+kind: OidcProvider
+metadata:
+  name: perses
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    allowedClientIdsRefs:
+      - name: perses
+        namespace: crossplane-vault
+    httpsEnabled: true
+    issuerHost: "bao.kallisti.love"
+    scopesSupported:
+      - name: "openid"
+      - name: "profile"
+      - name: "email"
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config

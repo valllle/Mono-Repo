@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: kafka-operator
+spec:
+  namespace: kafka-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: strimzi-kafka-operator
+      channels: ["strimzi-1.x"]
+      version: "1.2.x"

@@ -1,0 +1,46 @@
+---
+#https://loki-operator.dev/docs/api.md/
+apiVersion: loki.grafana.com/v1
+kind: LokiStack
+metadata:
+  name: lokistack-dev
+spec:
+  size: 1x.extra-small
+  storage:
+    schemas:
+      - version: v13
+        effectiveDate: "2026-11-08"
+    secret:
+      name: loki-storage
+      type: s3
+  storageClassName: longhorn
+  tenants:
+    mode: static
+    authentication:
+      - tenantName: test-oidc
+        tenantId: test-oidc
+        oidc:
+          secret:
+            name: test-oidc
+          issuerURL: http://hydra.hydra.svc:4444/
+    authorization:
+      roleBindings:
+      - name: test-oidc
+        roles:
+        - read-write
+        subjects:
+        - kind: user
+          name: user
+      roles:
+      - name: read-write
+        permissions:
+        - read
+        - write
+        resources:
+        - logs
+        tenants:
+        - test-oidc
+  limits:
+    global:
+      retention:
+        days: 7

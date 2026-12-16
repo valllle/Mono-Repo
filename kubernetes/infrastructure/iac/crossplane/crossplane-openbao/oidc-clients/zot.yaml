@@ -1,0 +1,39 @@
+---
+apiVersion: identity.vault.m.upbound.io/v1alpha1
+kind: OidcClient
+metadata:
+  name: zot
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    accessTokenTtl: 3600
+    idTokenTtl: 3600
+    assignementsRefs:
+      - name: development
+        namespace: crossplane-vault
+    clientType: confidential
+    redirectUris:
+      - https://zot.kallisti.love/zot/auth/callback/oidc
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config
+---
+apiVersion: identity.vault.m.upbound.io/v1alpha1
+kind: OidcProvider
+metadata:
+  name: zot
+  namespace: crossplane-vault
+spec:
+  forProvider:
+    allowedClientIdsRefs:
+      - name: zot
+        namespace: crossplane-vault
+    httpsEnabled: true
+    issuerHost: "bao.kallisti.love"
+    scopesSupported:
+      - name: "openid"
+      - name: "profile"
+      - name: "email"
+  providerConfigRef:
+    kind: ProviderConfig
+    name: vault-provider-config

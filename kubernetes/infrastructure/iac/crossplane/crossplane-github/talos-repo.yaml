@@ -1,0 +1,25 @@
+---
+apiVersion: repo.github.m.upbound.io/v1alpha1
+kind: Repository
+metadata:
+  name: talos-tofu-repo
+  namespace: crossplane-git
+  annotations:
+    crossplane.io/external-name: "Talos-Tofu"
+spec:
+  forProvider:
+    allowMergeCommit: false
+    allowRebaseMerge: true
+    allowSquashMerge: true
+    allowUpdateBranch: true
+    description: "Manifests for managing Talos with OpenTofu"
+    gitignoreTemplate: "Terraform"
+    hasWiki: false
+    licenseTemplate: "gpl-3.0"
+    name: "Talos-Tofu"
+    private: true
+    visibility: "private"
+  managementPolicies: ["Create", "Observe", "Update"]
+  providerConfigRef:
+    kind: ProviderConfig
+    name: github-provider-config

@@ -1,3 +1,0 @@
-
-Deployed via helm
-https://github.com/guerzon/vaultwarden/blob/main/charts/vaultwarden/README.md

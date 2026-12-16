@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: cnpg-operator
+spec:
+  namespace: cnpg-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: cloudnative-pg
+      channels: ["stable-v1"]
+      version: "1.31.x"

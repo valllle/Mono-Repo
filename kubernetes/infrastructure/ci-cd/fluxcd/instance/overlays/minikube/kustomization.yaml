@@ -6,4 +6,3 @@ namespace: argocd
 
 resources:
   - ../../base
-  - github.yaml

@@ -1,0 +1,13 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterExtension
+metadata:
+  name: redis-operator
+spec:
+  namespace: redis-operator
+  source:
+    sourceType: Catalog
+    catalog:
+      packageName: redis-operator
+      channels: ["stable"]
+      version: "0.25.x"

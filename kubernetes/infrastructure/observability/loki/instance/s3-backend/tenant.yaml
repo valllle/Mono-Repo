@@ -1,0 +1,21 @@
+---
+apiVersion: rustfs.com/v1alpha1
+kind: Tenant
+metadata:
+  name: loki-s3
+  namespace: observability
+spec:
+  credsSecret:
+    name: rustfs-admin-credentials
+  pools:
+    - name: loki-pool
+      servers: 1
+      persistence:
+        volumesPerServer: 1
+        volumeClaimTemplate:
+          storageClassName: longhorn
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 50Gi
