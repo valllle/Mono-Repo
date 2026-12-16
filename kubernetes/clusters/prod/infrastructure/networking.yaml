@@ -6,10 +6,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./kubernetes/infrastructure/networking/cilium/instance/overlays/prod
+  path: ./kubernetes/infrastructure/networking/cilium/overlays/prod
   prune: true
-  dependsOn:
-    - name: cilium
   sourceRef:
     kind: GitRepository
     name: mono-repo
@@ -21,7 +19,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./kubernetes/infrastructure/networking/certmanager/instance/overlays/prod
+  path: ./kubernetes/infrastructure/networking/certmanager/overlays/prod
   prune: true
   sourceRef:
     kind: GitRepository
