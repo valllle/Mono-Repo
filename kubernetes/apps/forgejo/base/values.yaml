@@ -1,0 +1,15 @@
+gitea:
+  config:
+    database:
+      DB_TYPE: postgres
+      HOST: forgejo-db-rw
+      NAME: forgejo
+      USER: forgejo
+  indexer:
+      REPO_INDEXER_ENABLED: true
+  additionalConfigFromEnvs:
+    - name: FORGEJO__DATABASE__PASSWD
+      valueFrom:
+        secretKeyRef:
+          name: forgejo-db-secret
+          key: password

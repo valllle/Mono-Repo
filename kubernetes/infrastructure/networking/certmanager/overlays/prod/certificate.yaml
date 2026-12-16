@@ -1,0 +1,16 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: domain-tls
+  namespace: cert-manager
+  annotations:
+    replicator.v1.mittwald.de/replicate-to: "gateway"
+spec:
+  secretName: domain-tls
+  issuerRef:
+    name: letsencrypt-dns
+    kind: ClusterIssuer
+  dnsNames:
+    - "*.kallisti.love"
+    - "core.harbor.kallisti.love"
