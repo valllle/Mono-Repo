@@ -4,6 +4,6 @@ kind: Kustomization
 
 resources:
   - issuer.yaml
-  - unsealed-cloudflare-token.yaml
+  - sealed-cloudflare-token.yaml
   - certificate.yaml
   - ../../base
