@@ -23,9 +23,10 @@ spec:
       version: v1.0.4
   interval: 1m0s
   values:
-    dashboard:
-      enabled: true
-      namespace: "observability"
+    # TODO enable after observability stack is deployed
+    #dashboard:
+    #  enabled: true
+    #  namespace: "observability"
     operator:
       replicas: 1
       metrics:
