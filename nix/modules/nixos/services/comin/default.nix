@@ -9,6 +9,7 @@
 
   services.comin = {
     enable = true;
+    repositorySubdir = "nix/";
     remotes = [
       {
         name = "origin";
