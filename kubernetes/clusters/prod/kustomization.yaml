@@ -8,5 +8,6 @@ resources:
   - infrastructure/iac.yaml
   - infrastructure/networking.yaml
   - infrastructure/observability.yaml
+  - infrastructure/security.yaml
   - infrastructure/storage.yaml
   - mono-repo.yaml
