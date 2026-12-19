@@ -13,7 +13,7 @@ spec:
         namespace: crossplane-vault
     clientType: confidential
     redirectUris:
-      - https://perses.kallisti.love/api/auth/providers/oidc/openbao/callback
+      - https://perses.baumann.technology/api/auth/providers/oidc/openbao/callback
   providerConfigRef:
     kind: ProviderConfig
     name: vault-provider-config
@@ -29,7 +29,7 @@ spec:
       - name: perses
         namespace: crossplane-vault
     httpsEnabled: true
-    issuerHost: "bao.kallisti.love"
+    issuerHost: "bao.baumann.technology"
     scopesSupported:
       - name: "openid"
       - name: "profile"

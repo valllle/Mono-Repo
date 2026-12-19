@@ -13,7 +13,7 @@ spec:
         namespace: crossplane-vault
     clientType: confidential
     redirectUris:
-      - https://flux.kallisti.love/oauth2/callback
+      - https://flux.baumann.technology/oauth2/callback
   providerConfigRef:
     kind: ProviderConfig
     name: vault-provider-config
@@ -29,7 +29,7 @@ spec:
       - name: flux
         namespace: crossplane-vault
     httpsEnabled: true
-    issuerHost: "bao.kallisti.love"
+    issuerHost: "bao.baumann.technology"
     scopesSupported:
       - name: "openid"
       - name: "profile"

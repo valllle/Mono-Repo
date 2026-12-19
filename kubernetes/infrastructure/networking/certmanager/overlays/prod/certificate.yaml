@@ -12,5 +12,4 @@ spec:
     name: letsencrypt-dns
     kind: ClusterIssuer
   dnsNames:
-    - "*.kallisti.love"
-    - "core.harbor.kallisti.love"
+    - "*.baumann.technology"

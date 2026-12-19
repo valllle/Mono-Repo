@@ -13,7 +13,7 @@ spec:
         namespace: crossplane-vault
     clientType: confidential
     redirectUris:
-      - https://zot.kallisti.love/zot/auth/callback/oidc
+      - https://zot.baumann.technology/zot/auth/callback/oidc
   providerConfigRef:
     kind: ProviderConfig
     name: vault-provider-config
@@ -29,7 +29,7 @@ spec:
       - name: zot
         namespace: crossplane-vault
     httpsEnabled: true
-    issuerHost: "bao.kallisti.love"
+    issuerHost: "bao.baumann.technology"
     scopesSupported:
       - name: "openid"
       - name: "profile"

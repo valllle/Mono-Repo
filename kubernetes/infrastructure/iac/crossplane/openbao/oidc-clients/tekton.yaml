@@ -13,7 +13,7 @@ spec:
         namespace: crossplane-vault
     clientType: confidential
     redirectUris:
-      - https://tekton.kallisti.love/oauth2/callback
+      - https://tekton.baumann.technology/oauth2/callback
   providerConfigRef:
     kind: ProviderConfig
     name: vault-provider-config
@@ -29,7 +29,7 @@ spec:
       - name: tekton
         namespace: crossplane-vault
     httpsEnabled: true
-    issuerHost: "bao.kallisti.love"
+    issuerHost: "bao.baumann.technology"
     scopesSupported:
       - name: "openid"
       - name: "profile"

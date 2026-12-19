@@ -72,7 +72,7 @@ spec:
         httpRoute:
           enabled: true
           hosts:
-            - vault.kallisti.love
+            - vault.baumann.technology
           activeService: true
           parentRefs:
             - name: cilium-gateway
