@@ -7,5 +7,6 @@ resources:
   - infrastructure/ci-cd.yaml
   - infrastructure/iac.yaml
   - infrastructure/networking.yaml
+  - infrastructure/observability.yaml
   - infrastructure/storage.yaml
   - mono-repo.yaml
