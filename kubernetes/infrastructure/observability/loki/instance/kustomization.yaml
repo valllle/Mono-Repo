@@ -4,5 +4,5 @@ kind: Kustomization
 
 resources:
   - lokistack.yaml
-  - unsealed-loki-storage.yaml
+  - sealed-loki-storage.yaml
   - s3-backend/
