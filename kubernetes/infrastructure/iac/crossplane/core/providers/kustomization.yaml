@@ -4,4 +4,4 @@ kind: Kustomization
 
 resources:
   - github.yaml
-  - openbao.yaml
+  - vault.yaml

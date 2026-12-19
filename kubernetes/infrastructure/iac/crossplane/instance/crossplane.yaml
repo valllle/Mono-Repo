@@ -2,17 +2,18 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
   name: crossplane-repo
-  namespace: crossplane-system
+  namespace: flux-system
 spec:
-  interval: 1m0s
+  interval: 10m
   url: https://charts.crossplane.io/stable
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: crossplane-release
-  namespace: crossplane-system
+  namespace: flux-system
 spec:
+  targetNamespace: crossplane-system
   chart:
     spec:
       chart: crossplane
@@ -20,5 +21,5 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: crossplane-repo
-      version: v2.4.3
+      version: v2.5.0
   interval: 1m0s

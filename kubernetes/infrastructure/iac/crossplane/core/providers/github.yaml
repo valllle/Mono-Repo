@@ -4,17 +4,4 @@ kind: Provider
 metadata:
   name: crossplane-contrib-provider-upjet-github
 spec:
-  package: xpkg.upbound.io/crossplane-contrib/provider-upjet-github:v0.23.0
----
-apiVersion: github.m.upbound.io/v1beta1
-kind: ProviderConfig
-metadata:
-  name: github-provider-config
-  namespace: crossplane-git
-spec:
-  credentials:
-    source: Secret
-    secretRef:
-      key: crossplane-git-api-token
-      name: github-creds
-      namespace: crossplane-git
+  package: xpkg.upbound.io/crossplane-contrib/provider-upjet-github:v0.24.0
