@@ -14,5 +14,5 @@ spec:
         cloudflare:
           email: valle.bau@protonmail.com
           apiTokenSecretRef:
-            name: cloudflare-api-token-secret
+            name: cloudflare-token
             key: api-token
