@@ -22,7 +22,7 @@ spec:
   path: ./kubernetes/infrastructure/storage/strimzi-kafka
   prune: true
   dependsOn:
-    - longhorn
+    - name: longhorn
   sourceRef:
     kind: GitRepository
     name: mono-repo
