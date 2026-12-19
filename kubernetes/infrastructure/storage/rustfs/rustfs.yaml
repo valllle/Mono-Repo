@@ -13,6 +13,7 @@ metadata:
   name: rustfs-release
   namespace: flux-system
 spec:
+  targetNamespace: rustfs-system
   chart:
     spec:
       chart: rustfs-operator
