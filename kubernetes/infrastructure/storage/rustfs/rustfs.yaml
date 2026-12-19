@@ -4,8 +4,8 @@ metadata:
   name: rustfs-repo
   namespace: flux-system
 spec:
-  interval: 1m0s
-  url: https://github.com/rustfs/operator.git
+  interval: 1h
+  url: https://operator.rustfs.com
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -21,7 +21,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: rustfs-repo
-      version: v1.0.4
+      version: v0.0.9
   interval: 1m0s
   values:
     # TODO enable after observability stack is deployed
@@ -63,7 +63,7 @@ spec:
         annotations: {}
       rbac:
         create: true
-    namespace: "rustfs-operator"
+    namespace: "rustfs-system"
     console:
       enabled: true
       ingress:
