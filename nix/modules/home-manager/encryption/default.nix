@@ -21,6 +21,7 @@
       age
       age-plugin-yubikey
       gnupg
+      pinentry-curses
     ]
   );
 }
