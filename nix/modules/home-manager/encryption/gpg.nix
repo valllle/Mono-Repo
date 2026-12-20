@@ -6,6 +6,7 @@
     [
       gnupg
       pinentry-curses
+      pcsclite
     ]
   );
 
