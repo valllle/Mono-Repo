@@ -10,6 +10,7 @@
   imports = [
     inputs.sops-nix.homeManagerModules.sops
     ./sops.nix
+    ./gpg.nix
   ];
 
   home.packages = (
@@ -20,8 +21,6 @@
       sops
       age
       age-plugin-yubikey
-      gnupg
-      pinentry-curses
     ]
   );
 }
